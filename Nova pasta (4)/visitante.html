@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos de Filmes e Séries | Visitante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-title">Pedidos de Filmes e Séries</span>
+      </a>
+      <nav class="topbar-nav">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link is-active" href="visitante.html">Visitante</a>
+        <a class="nav-link" href="admin.html">Administrador</a>
+      </nav>
+    </header>
+
+    <main class="main-stack">
+      <section class="hero-panel">
+        <p class="eyebrow">Visitante</p>
+        <h1 class="hero-title">Pesquise, confirme e envie pedidos.</h1>
+        <p class="hero-text">
+          Informe o título, refine a busca se quiser e confirme apenas filmes ou séries
+          que já tenham sido lançados ou estreados.
+        </p>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">Novo pedido</h2>
+              <p class="section-text">Preencha os dados básicos para pesquisar no TMDB.</p>
+            </div>
+            <a class="button button-ghost" href="index.html">Voltar</a>
+          </div>
+
+          <form id="request-form" class="form-grid">
+            <label class="field">
+              <span class="field-label">Nome do filme ou da série</span>
+              <input class="field-input" type="text" id="name" name="name" placeholder="Ex: Interestelar" required>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Ano</span>
+                <input class="field-input" type="number" id="year" name="year" placeholder="Opcional" min="1888"
+                  max="2100">
+              </label>
+
+              <label class="field">
+                <span class="field-label">Tipo</span>
+                <select class="field-input" id="type" name="type">
+                  <option value="">Filmes e séries</option>
+                  <option value="Filme">Filme</option>
+                  <option value="Série">Série</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="actions-inline">
+              <button class="button button-primary" type="submit">Pesquisar</button>
+            </div>
+            <p id="form-feedback" class="feedback" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <aside class="panel info-panel">
+          <h2 class="section-title">Como funciona</h2>
+          <ul class="info-list">
+            <li>O sistema considera apenas títulos já lançados ou estreados.</li>
+            <li>Você pode selecionar várias opções e confirmar tudo de uma vez.</li>
+            <li>Se houver muitos resultados, use o botão para carregar mais páginas.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="confirmation-card" class="panel is-hidden">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">Confirmar resultados</h2>
+            <p id="confirmation-question" class="section-text">
+              Escolha abaixo os itens que correspondem à sua busca.
+            </p>
+          </div>
+          <span id="selected-counter" class="selection-counter">0 selecionados</span>
+        </div>
+
+        <div id="confirmation-options" class="results-list"></div>
+
+        <div class="actions-inline top-space">
+          <button type="button" id="load-more-results" class="button button-secondary is-hidden">Carregar mais
+            resultados</button>
+          <button type="button" id="confirm-selected" class="button button-primary">Confirmar selecionados</button>
+          <button type="button" id="cancel-confirmation" class="button button-ghost">Cancelar</button>
+        </div>
+      </section>
+
+      <p class="tmdb-credit">
+        Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
+      </p>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="visitor.js"></script>
+</body>
+
+</html>

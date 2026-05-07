@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos de Filmes e Séries | Administrador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-title">Pedidos de Filmes e Séries</span>
+      </a>
+      <nav class="topbar-nav">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="visitante.html">Visitante</a>
+        <a class="nav-link is-active" href="admin.html">Administrador</a>
+      </nav>
+    </header>
+
+    <main class="main-stack">
+      <section class="hero-panel">
+        <p class="eyebrow">Administrador</p>
+        <h1 class="hero-title">Revise, organize e exporte os pedidos.</h1>
+        <p class="hero-text">
+          O painel reúne todos os pedidos confirmados em ordem alfabética, com busca
+          rápida e exportação em arquivo `.txt`.
+        </p>
+      </section>
+
+      <section id="admin-register-card" class="panel auth-panel is-hidden">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">Primeiro acesso</h2>
+            <p class="section-text">Ainda não existe uma senha de administrador cadastrada. Você pode se cadastrar agora ou ir direto para o login alternativo de teste.</p>
+          </div>
+          <a class="button button-ghost" href="index.html">Voltar</a>
+        </div>
+
+        <div class="actions-inline">
+          <button type="button" id="show-register-form" class="button button-primary">Quero me cadastrar</button>
+          <button type="button" id="show-login-from-register" class="button button-secondary">Ir para o login</button>
+        </div>
+      </section>
+
+      <section id="admin-register-form-card" class="panel auth-panel is-hidden">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">Cadastrar senha</h2>
+            <p class="section-text">Defina a senha que será usada para acessar a área administrativa.</p>
+          </div>
+          <button type="button" id="cancel-register" class="button button-ghost">Cancelar</button>
+        </div>
+
+        <form id="register-form" class="form-grid form-compact">
+          <label class="field">
+            <span class="field-label">Nova senha</span>
+            <input class="field-input" type="password" id="register-password" name="register-password"
+              placeholder="Crie uma senha" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Confirmar senha</span>
+            <input class="field-input" type="password" id="register-password-confirm" name="register-password-confirm"
+              placeholder="Repita a senha" required>
+          </label>
+
+          <div class="actions-inline">
+            <button class="button button-primary" type="submit">Salvar cadastro</button>
+          </div>
+          <p id="register-feedback" class="feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="admin-login-card" class="panel auth-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">Entrar</h2>
+            <p class="section-text">Digite a senha para acessar a lista completa de pedidos.</p>
+          </div>
+          <a class="button button-ghost" href="index.html">Voltar</a>
+        </div>
+
+        <form id="admin-form" class="form-grid form-compact">
+          <label class="field">
+            <span class="field-label">Senha</span>
+            <input class="field-input" type="password" id="admin-password" name="admin-password"
+              placeholder="Digite a senha" required>
+          </label>
+
+          <div class="actions-inline">
+            <button class="button button-primary" type="submit">Entrar</button>
+          </div>
+          <p id="admin-feedback" class="feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="admin-dashboard" class="main-stack is-hidden">
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Total de pedidos</span>
+            <strong id="stat-total" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Filmes</span>
+            <strong id="stat-movies" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Séries</span>
+            <strong id="stat-series" class="stat-value">0</strong>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">Lista completa</h2>
+              <p class="section-text">Todos os pedidos confirmados, organizados em ordem alfabética.</p>
+            </div>
+            <div class="actions-inline">
+              <button type="button" id="export-requests" class="button button-secondary">Gerar TXT</button>
+              <button type="button" id="clear-requests" class="button button-ghost">Limpar lista</button>
+              <button type="button" id="logout-admin" class="button button-ghost">Sair</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Buscar pedido</span>
+            <input class="field-input" type="search" id="search-requests" placeholder="Digite um título">
+          </label>
+
+          <div id="request-list" class="request-list top-space"></div>
+          <p id="admin-action-feedback" class="feedback" aria-live="polite"></p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+
+</html>
