@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pedidos",
+  "compatibility_date": "2026-05-07",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "Nova pasta (4)"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
